@@ -1,0 +1,204 @@
+.afs-root {
+    --afs-accent: #007AFF;
+    --afs-radius: 10px;
+    --afs-font-size: 13px;
+
+    position: relative;
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: var(--afs-font-size);
+    color: #1d1d1f;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+}
+
+.afs-root * {
+    box-sizing: border-box;
+}
+
+.afs-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--afs-radius);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+}
+
+.afs-trigger:hover {
+    border-color: rgba(0, 0, 0, 0.14);
+}
+
+.afs-trigger.afs-active {
+    border-color: var(--afs-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--afs-accent) 18%, transparent);
+}
+
+.afs-trigger-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.afs-trigger-label.afs-placeholder {
+    color: #8e8e93;
+    font-weight: 400;
+}
+
+.afs-chevron {
+    flex-shrink: 0;
+    margin-left: 8px;
+    color: #8e8e93;
+    display: flex;
+    align-items: center;
+    transition: transform 0.15s ease;
+}
+
+.afs-trigger.afs-active .afs-chevron {
+    transform: rotate(180deg);
+    color: var(--afs-accent);
+}
+
+.afs-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    max-width: 320px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+    pointer-events: none;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.afs-panel.afs-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.afs-search-wrap {
+    padding: 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.afs-search {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #f5f5f7;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.afs-search:focus {
+    border-color: var(--afs-accent);
+    background: #ffffff;
+}
+
+.afs-list {
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.afs-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.1s ease;
+}
+
+.afs-row:hover {
+    background: #f5f5f7;
+}
+
+.afs-row-selected {
+    background: color-mix(in srgb, var(--afs-accent) 10%, transparent);
+}
+
+.afs-row-selected:hover {
+    background: color-mix(in srgb, var(--afs-accent) 16%, transparent);
+}
+
+.afs-check {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    border: 1.5px solid #c7c7cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.afs-row-selected .afs-check {
+    background: var(--afs-accent);
+    border-color: var(--afs-accent);
+}
+
+.afs-row-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.afs-empty {
+    padding: 14px 8px;
+    text-align: center;
+    color: #8e8e93;
+}
+
+.afs-footer {
+    padding: 6px 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.afs-clear {
+    border: none;
+    background: none;
+    color: var(--afs-accent);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.afs-clear:hover {
+    background: color-mix(in srgb, var(--afs-accent) 10%, transparent);
+}
+
+.afs-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.afs-list::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+}

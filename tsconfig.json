@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+        "target": "es2016",
+        "module": "esnext",
+        "moduleResolution": "node",
+        "declaration": true,
+        "sourceMap": true,
+        "outDir": "./.tmp/build/",
+        "lib": ["es2016", "dom"],
+        "strict": true,
+        "types": ["powerbi-visuals-api"]
+    },
+    "files": [
+        "src/visual.ts",
+        "src/settings.ts"
+    ]
+}

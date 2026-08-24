@@ -1,0 +1,62 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Field",
+            "name": "Category",
+            "kind": "Grouping"
+        }
+    ],
+    "dataViewMappings": [
+        {
+            "conditions": [
+                { "Category": { "max": 1 } }
+            ],
+            "categorical": {
+                "categories": {
+                    "for": { "in": "Category" },
+                    "dataReductionAlgorithm": { "top": { "count": 30000 } }
+                }
+            }
+        }
+    ],
+    "objects": {
+        "general": {
+            "properties": {
+                "filter": { "type": { "filter": true } },
+                "selfFilter": { "type": { "filter": { "selfFilter": true } } }
+            }
+        },
+        "dataPoint": {
+            "displayName": "Style",
+            "properties": {
+                "accentColor": {
+                    "displayName": "Accent color",
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "cornerRadius": {
+                    "displayName": "Corner radius",
+                    "type": { "numeric": true }
+                }
+            }
+        },
+        "text": {
+            "displayName": "Text",
+            "properties": {
+                "fontSize": {
+                    "displayName": "Font size",
+                    "type": { "numeric": true }
+                },
+                "placeholder": {
+                    "displayName": "Placeholder text",
+                    "type": { "text": true }
+                }
+            }
+        }
+    },
+    "supportsMultiVisualSelection": false,
+    "supportsHighlight": false,
+    "sorting": {
+        "default": {}
+    },
+    "privileges": []
+}

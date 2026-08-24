@@ -1,0 +1,25 @@
+{
+    "visual": {
+        "name": "appleFilterSlicer",
+        "displayName": "Clean Filter Dropdown",
+        "guid": "appleFilterSlicer_A1B2C3D4E5F6",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "A minimal, Apple-inspired dropdown filter/slicer.",
+        "supportUrl": "",
+        "gitHubUrl": ""
+    },
+    "apiVersion": "5.11.0",
+    "author": {
+        "name": "",
+        "email": ""
+    },
+    "assets": {
+        "icon": "assets/icon.png"
+    },
+    "externalJS": [],
+    "style": "style/visual.less",
+    "capabilities": "capabilities.json",
+    "dependencies": null,
+    "stringResources": []
+}
